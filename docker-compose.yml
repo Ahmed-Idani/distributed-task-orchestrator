@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  node1:
+    build: .
+    command: ./node -id=1 -port=50051
+    ports:
+      - "50051:50051"
+    environment:
+      - NODE1_ADDR=node1:50051
+      - NODE2_ADDR=node2:50052
+      - NODE3_ADDR=node3:50053
+
+  node2:
+    build: .
+    command: ./node -id=2 -port=50052
+    ports:
+      - "50052:50052"
+    environment:
+      - NODE1_ADDR=node1:50051
+      - NODE2_ADDR=node2:50052
+      - NODE3_ADDR=node3:50053
+
+  node3:
+    build: .
+    command: ./node -id=3 -port=50053
+    ports:
+      - "50053:50053"
+    environment:
+      - NODE1_ADDR=node1:50051
+      - NODE2_ADDR=node2:50052
+      - NODE3_ADDR=node3:50053
+
+  client:
+    build: .
+    command: ./client
+    depends_on:
+      - node1
+      - node2
+      - node3
+    environment:
+      - NODE1_ADDR=node1:50051
+      - NODE2_ADDR=node2:50052
+      - NODE3_ADDR=node3:50053
